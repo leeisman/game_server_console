@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game Service Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="background-glow"></div>
+  <div class="background-glow bg-glow-right"></div>
+  
+  <header class="glass-panel header">
+    <div class="logo">
+      <div class="logo-icon"></div>
+      <h1>Game Service Console</h1>
+    </div>
+    <div class="status-indicator">
+      <span class="pulse"></span> System Online
+    </div>
+  </header>
+
+  <main class="container" id="layout">
+    <!-- Left Sidebar: Test Case Tree -->
+    <aside class="glass-panel sidebar">
+      <h2 class="panel-title sidebar-title">
+        <span class="sidebar-title-text">Catalog</span>
+        <button id="catalog-toggle" class="icon-btn" type="button" aria-label="Collapse catalog" title="Collapse catalog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+      </h2>
+      <div id="tree" class="tree-container">
+        <!-- JS will populate the tree here -->
+        <div class="skeleton-line"></div>
+        <div class="skeleton-line" style="width: 70%"></div>
+        <div class="skeleton-line" style="width: 80%"></div>
+      </div>
+    </aside>
+
+    <!-- Right Panel: Response Console -->
+    <section class="glass-panel content">
+      <div class="content-header">
+        <h2 class="panel-title" id="current-test-title">Select a Test Case</h2>
+        <div class="actions">
+          <button id="btn-run" class="btn btn-primary" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            Execute Run
+          </button>
+        </div>
+      </div>
+
+      <div class="info-bar" id="info-bar" style="display: none;">
+        <div class="badge badge-neutral" id="run-status">Waiting</div>
+        <span class="info-text">ID: <strong id="run-id">-</strong></span>
+        <span class="info-text">Elapsed: <strong id="run-time">-</strong> ms</span>
+      </div>
+
+      <div class="results-grid" id="results-grid">
+        <!-- Left: Steps Timeline -->
+        <div class="steps-timeline glass-inner">
+          <h3 class="inner-title">Execution Steps</h3>
+          <div id="steps-list" class="steps-list">
+            <div class="empty-state">No execution data</div>
+          </div>
+        </div>
+
+        <!-- Right: JSON Viewers -->
+        <div class="json-column">
+          <div class="json-viewer glass-inner testcase-viewer">
+            <h3 class="inner-title">Test Case JSON</h3>
+            <div class="code-container">
+              <pre><code id="testcase-json-output">// Selected test case JSON will appear here...</code></pre>
+            </div>
+          </div>
+
+          <div class="step-data-grid">
+            <div class="json-viewer glass-inner request-viewer">
+              <h3 class="inner-title">Request Data</h3>
+              <div class="code-container">
+                <pre><code id="request-output">// Select an execution step to inspect request data...</code></pre>
+              </div>
+            </div>
+
+            <div class="json-viewer glass-inner response-viewer">
+              <h3 class="inner-title">Response Data</h3>
+              <div class="code-container">
+                <pre><code id="json-output">// Select an execution step to inspect response data...</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
